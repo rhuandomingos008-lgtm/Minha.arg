@@ -122,7 +122,7 @@
                 </p>
             </div>
 
-            <!-- Bloco de Texto Principal do Usuário (Corrigido e mais informal) -->
+            <!-- Bloco de Texto Principal do Usuário -->
             <div class="bg-corp-800 border border-slate-800 rounded-xl p-8 md:p-12 glow-border relative overflow-hidden">
                 <div class="absolute top-0 right-0 w-24 h-24 bg-corp-glow/5 rounded-full blur-2xl pointer-events-none"></div>
                 <div class="absolute bottom-0 left-0 w-32 h-32 bg-blue-500/5 rounded-full blur-3xl pointer-events-none"></div>
@@ -152,29 +152,29 @@
             
             <!-- Detalhe da ARG -->
             <div class="text-center font-mono text-xs text-slate-600">
-                <p>© My Corporation, Inc. Nenhuma atividade detectada desde 1998.</p>
+                <p>© My Corporation, Inc. Nenhuma atividade de produção registrada desde 1998.</p>
             </div>
         </div>
 
-        <!-- ABA: LOGIN -->
+        <!-- ABA: LOGIN (Agora de forma totalmente confiável e sem sumir) -->
         <div id="tab-login" class="hidden space-y-6 max-w-md mx-auto w-full">
             <div class="bg-corp-800 border border-slate-800 rounded-xl p-8 text-center space-y-6 glow-border">
                 <div class="w-16 h-16 mx-auto bg-corp-glow/10 rounded-full flex items-center justify-center text-corp-glow text-2xl font-mono">
-                    ⚠️
+                    🔒
                 </div>
                 <div class="space-y-2">
-                    <h2 class="text-xl font-bold text-white font-mono">Acesso Restrito</h2>
-                    <p class="text-xs text-slate-400 font-mono">Esta seção exige autenticação de administrador.</p>
+                    <h2 class="text-xl font-bold text-white font-mono">Autenticação Necessária</h2>
+                    <p class="text-xs text-slate-400 font-mono">Dica de segurança: Digite o ano de fundação da My Corporation.</p>
                 </div>
 
                 <form onsubmit="verifyPassword(event)" class="space-y-4">
                     <div class="relative">
-                        <input type="password" id="corp-password" placeholder="Qual é o ano de fundação?" 
+                        <input type="text" id="corp-password" autocomplete="off" placeholder="Digite a chave numérica..." 
                                class="w-full bg-corp-900 border border-slate-700 rounded-lg px-4 py-3 text-center text-corp-glow placeholder:text-slate-600 font-mono focus:outline-none focus:border-corp-glow focus:ring-1 focus:ring-corp-glow transition-all">
                     </div>
                     <button type="submit" 
                             class="w-full bg-corp-glow hover:bg-emerald-400 text-corp-900 font-bold py-3 rounded-lg font-mono transition-all duration-300 tracking-wider">
-                        DESBLOQUEAR SISTEMA
+                        DESBLOQUEAR ACESSO
                     </button>
                 </form>
 
@@ -186,7 +186,7 @@
             </div>
         </div>
 
-        <!-- ABA: CÓDIGO (Corrigida e mais informal) -->
+        <!-- ABA: CÓDIGO -->
         <div id="tab-codigo" class="hidden space-y-8">
             <!-- Header da Aba de Código -->
             <div class="flex items-center space-x-4 border-b border-slate-800 pb-4">
@@ -214,23 +214,38 @@
                 </div>
             </div>
 
-            <!-- Seção Oculta: Descriptografador (Aparece ao clicar acima) -->
+            <!-- Seção Oculta: Painel do Criador e Decodificador (Duplo Propósito!) -->
             <div id="decoder-panel" class="hidden bg-corp-900 border border-slate-800 rounded-xl p-6 space-y-6">
                 <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                    <span class="text-xs font-mono text-corp-glow tracking-widest">// DECODIFICADOR AUTOMÁTICO</span>
-                    <span class="text-[10px] font-mono text-slate-500 bg-slate-800 px-2 py-0.5 rounded">MODO: ABABABABTRES -> NORMAL</span>
+                    <span class="text-xs font-mono text-corp-glow tracking-widest">// PAINEL DE CODIFICAÇÃO & DESVIO</span>
+                    <span class="text-[10px] font-mono text-slate-500 bg-slate-800 px-2 py-0.5 rounded">MODO: MANUAL LOCAL</span>
                 </div>
 
+                <!-- Seletor de Abas Interno (Codificar ou Decodificar) -->
+                <div class="flex border-b border-slate-800 font-mono text-xs">
+                    <button id="btn-mode-decode" onclick="setToolMode('decode')" class="px-4 py-2 text-corp-glow border-b-2 border-corp-glow font-bold">
+                        [ Decodificar: Código &rarr; Palavra Normal ]
+                    </button>
+                    <button id="btn-mode-encode" onclick="setToolMode('encode')" class="px-4 py-2 text-slate-500 hover:text-slate-300">
+                        [ Codificar: Criar pista para minha ARG &rarr; Código ]
+                    </button>
+                </div>
+
+                <!-- Formulário Dinâmico -->
                 <div class="space-y-4">
                     <div>
-                        <label class="block text-xs font-mono text-slate-400 mb-2">Digite as palavras em ABABABABTRES para traduzir na hora:</label>
-                        <textarea id="encoded-input" oninput="decodeText()" rows="3" placeholder="Exemplo: INIJI (que virará AJUDO)"
+                        <label id="input-label" class="block text-xs font-mono text-slate-400 mb-2">
+                            Digite as palavras em ABABABABTRES para traduzir na hora:
+                        </label>
+                        <textarea id="translator-input" oninput="runTranslator()" rows="3" placeholder="Digite aqui..."
                                   class="w-full bg-corp-800 border border-slate-700 rounded-lg p-4 font-mono text-corp-glow focus:outline-none focus:border-corp-glow transition-all uppercase"></textarea>
                     </div>
 
                     <div class="bg-slate-900/60 p-4 rounded-lg border border-slate-800">
-                        <span class="block text-[10px] font-mono text-slate-500 uppercase mb-1">Tradução para Palavra Normal:</span>
-                        <div id="decoded-output" class="font-mono text-white text-lg tracking-wider min-h-[1.5rem] break-all">
+                        <span id="output-label" class="block text-[10px] font-mono text-slate-500 uppercase mb-1">
+                            Tradução para Palavra Normal:
+                        </span>
+                        <div id="translator-output" class="font-mono text-white text-lg tracking-wider min-h-[1.5rem] break-all">
                             <span class="text-slate-600 italic text-sm">Esperando você digitar algo...</span>
                         </div>
                     </div>
@@ -250,8 +265,8 @@
     </main>
 
     <!-- Rodapé -->
-    <footer class="border-t border-slate-800 py-6 bg-corp-950 text-center text-xs font-mono text-slate-600 font-mono">
-        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+    <footer class="border-t border-slate-800 py-6 bg-corp-950 text-center text-xs font-mono text-slate-600">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4 font-mono">
             <span>MY CORPORATION CORE DATABASE V1.0.98</span>
             <div class="flex space-x-4">
                 <span class="hover:text-slate-400 cursor-pointer" onclick="switchTab('home')">Início</span>
@@ -270,6 +285,7 @@
     <script>
         // Controle de estado
         let isUnlocked = false;
+        let currentToolMode = 'decode'; // 'decode' ou 'encode'
 
         // Alternância segura de abas sem bugs de transição
         function switchTab(tabName) {
@@ -310,7 +326,7 @@
             switchTab('codigo');
         }
 
-        // Verificação de senha sem backend ou IA externa
+        // Verificação de senha robusta local
         function verifyPassword(event) {
             event.preventDefault();
             const passInput = document.getElementById('corp-password');
@@ -319,7 +335,7 @@
             if (passInput.value.trim() === '1998') {
                 isUnlocked = true;
                 errorText.classList.add('opacity-0');
-                showToast("ACESSO CONCEDIDO - BEM VINDO");
+                showToast("ACESSO CONCEDIDO - BEM-VINDO");
                 
                 // Limpa input e navega
                 passInput.value = '';
@@ -330,9 +346,9 @@
                 passInput.classList.add('border-corp-alert');
                 
                 // Efeito visual de erro
-                passInput.classList.add('animate-ping');
+                passInput.classList.add('animate-pulse');
                 setTimeout(() => {
-                    passInput.classList.remove('animate-ping');
+                    passInput.classList.remove('animate-pulse');
                 }, 300);
             }
         }
@@ -358,28 +374,3 @@
                 setTimeout(() => {
                     panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 }, 50);
-            } else {
-                panel.classList.add('hidden');
-            }
-        }
-
-        // Decodificador puro do algoritmo ABABABABTRES em JS (Offline / Sem IAs necessárias)
-        function decodeText() {
-            const input = document.getElementById('encoded-input').value.toUpperCase();
-            const outputDiv = document.getElementById('decoded-output');
-            
-            if (input.trim() === '') {
-                outputDiv.innerHTML = '<span class="text-slate-600 italic text-sm">Esperando você digitar algo...</span>';
-                return;
-            }
-
-            const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-            let decodedMessage = "";
-
-            for (let i = 0; i < input.length; i++) {
-                const char = input[i];
-                const index = alphabet.indexOf(char);
-
-                if (index !== -1) {
-                    // Decodificação pura: Subtrai 4 posições do alfabeto
-           
